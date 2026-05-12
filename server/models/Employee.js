@@ -1,0 +1,38 @@
+const mongoose = require("mongoose");
+
+const employeeSchema = new mongoose.Schema({
+
+  name: {
+    type: String,
+    required: true,
+  },
+
+  department: {
+    type: String,
+    required: true,
+  },
+
+  role: {
+    type: String,
+    required: true,
+  },
+
+  salary: {
+    type: Number,
+    required: true,
+  },
+
+  rating: {
+    type: Number,
+    required: true,
+    min: 1,
+    max: 5,
+  },
+
+});
+
+module.exports =
+  mongoose.model(
+    "Employee",
+    employeeSchema
+  );
